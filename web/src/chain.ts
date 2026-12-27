@@ -16,6 +16,9 @@ const KEYS_STORE = "orbit-allowance-testnet-keys";
 
 /** Keys written by scripts/deploy_testnet.sh for local runs only (gitignored, testnet only). */
 export async function loadDeployedDemoKeys(): Promise<DemoKeys | null> {
+  // The key file exists only on a local machine after scripts/deploy_testnet.sh. Never request it on a public host.
+  const host = location.hostname;
+  if (host !== "localhost" && host !== "127.0.0.1" && host !== "[::1]") return null;
   try {
     const r = await fetch("/demo-keys.local.json", { cache: "no-store" });
     if (!r.ok) return null;

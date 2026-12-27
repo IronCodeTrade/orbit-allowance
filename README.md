@@ -56,6 +56,8 @@ npm test          # tests of the local simulation
 npm run dev       # open the printed local URL
 ```
 
+The public demo at https://orbit-allowance-ten.vercel.app has no signing keys. There, **Local demo** works fully, and **Stellar testnet** can read the deployed contract and run previews, but it cannot sign owner or agent transactions. Signing on testnet works only in a local run after `./scripts/deploy_testnet.sh`.
+
 The dashboard starts in **Local demo** mode. That mode is an in-browser simulation of the contract rules, so it works without a wallet or network. It is **not on-chain** and is labelled as such in the app.
 
 Try it:
@@ -103,8 +105,8 @@ Error codes: 1 already initialized, 2 not initialized, 3 paused, 4 invalid amoun
 
 ## Live deployment
 
-- **Live demo:** added below once deployed.
-- **Source:** added below once the public repository exists.
+- **Live demo:** https://orbit-allowance-ten.vercel.app
+- **Source:** https://github.com/IronCodeTrade/orbit-allowance
 - **Stellar testnet contract:** [`CBMFZYUZUOEEUZYMVFG6C7FQUVXQXAZPVB3653I73WQICYZB6GYQ3MQB`](https://stellar.expert/explorer/testnet/contract/CBMFZYUZUOEEUZYMVFG6C7FQUVXQXAZPVB3653I73WQICYZB6GYQ3MQB)
 - Token held by the vault: native XLM, Stellar Asset Contract `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`
 - Owner: `GCIAMMYSGF2XXQ6TBGFESHI3A634BT65NZXCLEOMU7JQAGWGPDVSZGEX`
