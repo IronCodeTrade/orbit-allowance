@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit Allowance — spending limits for AI agents on Stellar</title>
+    <meta name="description" content="Give an AI agent or team member a Stellar budget with per-payment caps, daily caps, merchant allowlists and owner approval." />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Orbit Allowance</h1>
+          <p>Spending limits for AI agents and team members, enforced on Stellar</p>
+        </div>
+      </div>
+      <div class="mode">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="demo">Local demo (simulation)</option>
+          <option value="testnet">Stellar testnet</option>
+        </select>
+      </div>
+    </header>
+
+    <section id="banner" class="banner"></section>
+
+    <main>
+      <section class="card" id="setup-card">
+        <h2>1 · Vault</h2>
+        <div id="testnet-setup" class="hidden">
+          <label>Contract ID <input id="contract-id" placeholder="C..." spellcheck="false" /></label>
+          <div class="row">
+            <button id="btn-connect">Connect</button>
+            <button id="btn-fund" class="secondary">Fund demo accounts (Friendbot)</button>
+            <button id="btn-newkeys" class="secondary">New demo keys</button>
+          </div>
+          <div id="accounts" class="accounts"></div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="row">
+          <label>Deposit <input id="deposit-amount" value="500" inputmode="decimal" /></label>
+          <button id="btn-deposit">Deposit</button>
+          <label>Withdraw <input id="withdraw-amount" value="10" inputmode="decimal" /></label>
+          <button id="btn-withdraw" class="secondary">Withdraw (owner)</button>
+          <button id="btn-pause" class="danger">Pause vault</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>2 · Agent allowance (owner)</h2>
+          <label>Agent address <input id="al-agent" spellcheck="false" /></label>
+          <label>Label <input id="al-label" value="invoice-bot" /></label>
+          <div class="row">
+            <label>Per payment <input id="al-per" value="20" /></label>
+            <label>Per day <input id="al-daily" value="50" /></label>
+            <label>Owner approval above <input id="al-approve" value="10" /></label>
+          </div>
+          <label class="check"><input type="checkbox" id="al-any" /> Allow any merchant</label>
+          <label>Allowed merchants (one address per line) <textarea id="al-merchants" rows="2"></textarea></label>
+          <div class="row">
+            <button id="btn-allowance">Save allowance</button>
+            <button id="btn-revoke" class="danger">Revoke agent</button>
+          </div>
+          <div id="agents"></div>
+        </div>
+
+        <div class="card">
+          <h2>3 · Pay as agent</h2>
+          <label>Agent address <input id="pay-agent" spellcheck="false" /></label>
+          <label>Merchant address <input id="pay-merchant" spellcheck="false" /></label>
+          <div class="row">
+            <label>Amount <input id="pay-amount" value="5" /></label>
+            <label>Memo <input id="pay-memo" value="API credits" maxlength="64" /></label>
+          </div>
+          <div class="row">
+            <button id="btn-preview" class="secondary">Preview (dry run)</button>
+            <button id="btn-pay">Pay</button>
+          </div>
+          <div id="preview" class="preview"></div>
+          <p class="hint">Try: 5 → paid instantly · 15 → waits for owner approval · 25 → over per-payment limit · another merchant → not allowed.</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>4 · Pending approvals (owner)</h2>
+          <div id="pending"></div>
+        </div>
+        <div class="card">
+          <h2>5 · Recent payments</h2>
+          <div id="payments"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Activity log</h2>
+        <ol id="log" class="log"></ol>
+      </section>
+    </main>
+
+    <footer>
+      Built for Stellar Hacks: Full Orbit. Testnet only — demo keys never hold real funds.
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

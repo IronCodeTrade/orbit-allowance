@@ -1,0 +1,33 @@
+{
+  "network": "testnet",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "contractId": "CBMFZYUZUOEEUZYMVFG6C7FQUVXQXAZPVB3653I73WQICYZB6GYQ3MQB",
+  "wasmSha256": "dcc6c0fdb948994ae490f0bb26b7e0133423040dd36330e22bfa71a1153b817a",
+  "token": {
+    "asset": "native XLM (SAC)",
+    "contractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "owner": "GCIAMMYSGF2XXQ6TBGFESHI3A634BT65NZXCLEOMU7JQAGWGPDVSZGEX",
+  "agent": "GDDWCH3AZMYZ6P7MVXF76MGV7HNKVIXIA4P25XUOZHSSDD5JRO32M7F2",
+  "merchant": "GC5LYEGZENZNIVRC5VYZEE2BUXSIEF4HGPEYSLYEUNYQZKPTXBSTBEW4",
+  "outsiderMerchant": "GBEUOOXHMGHQENT6F6ZCLQKDLYSC36NL3OZD5EKP2AXCTVE5FCK6X6DQ",
+  "explorer": "https://stellar.expert/explorer/testnet/contract/CBMFZYUZUOEEUZYMVFG6C7FQUVXQXAZPVB3653I73WQICYZB6GYQ3MQB",
+  "deployedAt": "2026-12-27T21:40:35Z",
+  "transactions": {
+    "uploadWasm": "88409fb739d1dd296341ed55d10257206c4330368803e598e86e07898678773c",
+    "deploy": "b1a238e9f7524c08c9915a5350fbea1afe9983b753b8b6f06d7349f2731c6d26",
+    "initialize": "a69c81e76d134b33c4417c1072cf67e4f449331dc395033e7dc866d254af22e2",
+    "deposit500XLM": "bad777d6bafc8bea82fb85c3ceb295b2e64f247245d1efde9e0db3e07e1601c6",
+    "setAllowance": "7083d3e9ab013442095ad0534e7596ce87c3239151555b98a9f27d536f823373",
+    "agentPay5": "932b55a48abb6c45e598f2982ef05371876780e80a6b4bcf46ab426664a36dde",
+    "agentPay15Queued": "6572837c25407e91b023ad11991ddcdf5cc74200c1a86db97d4a31d357dc9201",
+    "ownerApprove": "c77e2b7c7a6cadf77319b739c7baa6830e0e531fae118b58cbbe438bc1ea2d67",
+    "dashboardPay2": "dc621c756ae3d1d825d4bc86a4e235851335a90c31693f949c1eb250b41beecd"
+  },
+  "rejectedPayment": "agent payment to outsider merchant failed simulation with Error(Contract, #11) MerchantNotAllowed; no transaction was submitted",
+  "finalState": {
+    "vaultBalanceXLM": "478",
+    "totalPaidXLM": "22",
+    "note": "after the dashboard payment of 2 XLM"
+  }
+}

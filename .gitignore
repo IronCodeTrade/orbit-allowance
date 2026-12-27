@@ -1,0 +1,19 @@
+# build output
+**/target/
+web/dist/
+web/node_modules/
+node_modules/
+
+# local toolchain and research copies
+.toolchain/
+_research/
+
+# testnet-only demo secrets written by scripts/deploy_testnet.sh
+web/public/demo-keys.local.json
+.demo-keys*
+
+*.log
+
+# vercel
+.vercel/
+web/.vercel/
